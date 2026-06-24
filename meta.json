@@ -1,0 +1,30 @@
+{
+  "$schema": "https://dl.viam.dev/module.schema.json",
+  "module_id": "viam-soleng:weather-conditions",
+  "visibility": "public_unlisted",
+  "url": "",
+  "description": "Current weather conditions at the machine's position from NOAA GFS (GRIB2)",
+  "models": [
+    {
+      "api": "rdk:component:sensor",
+      "model": "viam-soleng:weather-conditions:noaa",
+      "short_description": "Reports wind, temperature, pressure, humidity and gust at a GPS position",
+      "markdown_link": "README.md#model-viam-solengweather-conditionsnoaa"
+    }
+  ],
+  "applications": null,
+  "markdown_link": "README.md",
+  "entrypoint": "bin/weather-conditions",
+  "first_run": "",
+  "build": {
+    "build": "make module.tar.gz",
+    "setup": "make setup",
+    "path": "module.tar.gz",
+    "arch": [
+      "linux/amd64",
+      "linux/arm64",
+      "darwin/arm64",
+      "windows/amd64"
+    ]
+  }
+}
