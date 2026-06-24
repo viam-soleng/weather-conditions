@@ -2,7 +2,7 @@
   "$schema": "https://dl.viam.dev/module.schema.json",
   "module_id": "viam-soleng:weather-conditions",
   "visibility": "public_unlisted",
-  "url": "",
+  "url": "https://github.com/viam-soleng/weather-conditions",
   "description": "Current weather conditions at the machine's position from NOAA GFS (GRIB2)",
   "models": [
     {
