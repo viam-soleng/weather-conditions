@@ -9,8 +9,8 @@ GRIB2 from [NOMADS](https://nomads.ncep.noaa.gov/).
 
 The GRIB2 decoder is lifted from `github.com/erh/viam-chartplotter`'s
 weather package (simple + complex packing, regular lat/lon grids) and uses
-the same descriptive `User-Agent` that project sends to public weather
-services.
+a similar descriptive `User-Agent` string to identity the module to the public
+weather services.
 
 ## Model `viam-soleng:weather-conditions:noaa`
 
@@ -81,7 +81,7 @@ For diagnostics, `DoCommand` accepts an explicit position and returns the
 conditions there without touching the movement sensor:
 
 ```json
-{ "latitude": 41.3, "longitude": -72.1 }
+{ "latitude": 40.933, "longitude": -72.577 }
 ```
 
 Any other command returns the live readings (forcing a fresh fetch).
@@ -91,7 +91,7 @@ Any other command returns the live readings (forcing a fresh fetch).
 A standalone diagnostic tool (no robot required):
 
 ```bash
-go run ./cmd/cli -lat 41.3 -lon -72.1
+go run ./cmd/cli -lat 40.933 -lon -72.577
 ```
 
 ## Build

@@ -11,12 +11,12 @@ import (
 	"go.viam.com/rdk/logging"
 )
 
-// userAgent identifies us to NOAA NOMADS. This is the same descriptive
+// userAgent identifies us to NOAA NOMADS. Similar to the
 // User-Agent that viam-chartplotter sends to ECMWF Open Data
 // (ecmwfUserAgent in weather/weather_models.go) — the default Go
 // "Go-http-client/1.1" UA trips rate-limit / WAF rules on these public
 // weather endpoints, so we send a UA with a contact URL instead.
-const userAgent = "viam-chartplotter/0.1 (+https://github.com/erh/viam-chartplotter)"
+const userAgent = "viam-weather-conditions/0.1 (+https://github.com/viam-soleng/weather-conditions)"
 
 // NOMADS GFS 0.25° filter endpoint. The filter lets us subset by variable,
 // level, and geographic subregion so we pull a few-kilobyte slice around
