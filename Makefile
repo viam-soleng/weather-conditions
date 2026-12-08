@@ -1,5 +1,5 @@
 GO_BUILD_ENV := CGO_ENABLED=0
-GO_BUILD_FLAGS :=
+GO_BUILD_FLAGS := -tags no_cgo
 MODULE_BINARY := bin/weather-conditions
 
 # Target architectures supported by this module (must match meta.json "build.arch").
@@ -35,8 +35,8 @@ module.tar.gz: $(PER_ARCH_TARBALLS)
 
 bin/%/module.tar.gz: Makefile go.mod *.go cmd/module/*.go meta.json
 	@set -e; os=$$(echo $* | cut -d- -f1); arch=$$(echo $* | cut -d- -f2); \
-	  workdir=bin/$*; bin=weather-conditions; ext=""; tags=""; \
-	  if [ "$$os" = "windows" ]; then ext=".exe"; tags="-tags no_cgo"; fi; \
+	  workdir=bin/$*; bin=weather-conditions; ext=""; tags="-tags no_cgo"; \
+	  if [ "$$os" = "windows" ]; then ext=".exe"; fi; \
 	  host_os=$$(uname -s | tr '[:upper:]' '[:lower:]'); \
 	  host_arch=$$(uname -m); \
 	  case $$host_arch in x86_64) host_arch=amd64;; aarch64) host_arch=arm64;; esac; \
