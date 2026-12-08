@@ -14,7 +14,7 @@ endif
 
 # Single-arch host/dev build (e.g. `make bin/weather-conditions`).
 $(MODULE_BINARY): Makefile go.mod *.go cmd/module/*.go
-	GOOS=$(VIAM_BUILD_OS) GOARCH=$(VIAM_BUILD_ARCH) $(GO_BUILD_ENV) go build $(GO_BUILD_FLAGS) -o $(MODULE_BINARY) cmd/module/main.go
+	GOOS=$(VIAM_BUILD_OS) GOARCH=$(VIAM_BUILD_ARCH) $(GO_BUILD_ENV) go build $(GO_BUILD_FLAGS) -ldflags="-s -w" -o $(MODULE_BINARY) cmd/module/main.go
 
 lint:
 	gofmt -s -w .
@@ -42,7 +42,7 @@ bin/%/module.tar.gz: Makefile go.mod *.go cmd/module/*.go meta.json
 	  case $$host_arch in x86_64) host_arch=amd64;; aarch64) host_arch=arm64;; esac; \
 	  mkdir -p $$workdir/bin; \
 	  echo ">> building $$os/$$arch -> $$workdir/bin/$$bin$$ext"; \
-	  GOOS=$$os GOARCH=$$arch CGO_ENABLED=0 go build $$tags -o $$workdir/bin/$$bin$$ext cmd/module/main.go; \
+	  GOOS=$$os GOARCH=$$arch CGO_ENABLED=0 go build $$tags -ldflags="-s -w" -o $$workdir/bin/$$bin$$ext cmd/module/main.go; \
 	  if [ "$$os" = "linux" ] && [ "$$host_os" = "linux" ] && [ "$$arch" = "$$host_arch" ]; then \
 	    strip $$workdir/bin/$$bin; \
 	  fi; \
